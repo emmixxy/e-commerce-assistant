@@ -1,1 +1,21 @@
 flask
+flask-cors
+python-dotenv
+pandas
+numpy
+matplotlib
+seaborn
+jupyter
+scikit-learn
+pinecone
+sentence-transformers
+pytesseract
+Pillow
+tqdm
+requests
+ddgs
+# Pin TF + protobuf together: TF 2.21+ pulls protobuf 7 and breaks Pinecone/google clients.
+# tf-keras must match TF minor version; gives Transformers compatibility without upgrading TF.
+tensorflow==2.19.0
+tf-keras==2.19.0
+protobuf>=4.25.3,<6

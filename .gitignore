@@ -1,0 +1,6 @@
+.env
+__pycache__/
+embeddings/
+data/product_images/
+frontend/node_modules/
+notebook/.ipynb_checkpoints/

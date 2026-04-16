@@ -125,3 +125,89 @@ Participants are required to create two sets of videos for each module, detailin
 
 - *Web Framework*: Use Flask for developing the backend. Flask provides flexibility and ease of use for setting up API services.
 - *Vector Database*: Integrate Pinecone to manage and query vector data efficiently. Pinecone supports scalable vector searches which are crucial for the recommendation systems in this project.
+
+### OCR (Module 2 – Endpoint 2)
+
+For the OCR-based query endpoint (`/ocr-query`), install **Tesseract OCR** on your machine in addition to the Python packages (`pytesseract`, `Pillow`):
+
+- **Windows**: Download the installer from [UB-Mannheim tesseract](https://github.com/UB-Mannheim/tesseract/wiki) and add the Tesseract folder to your system PATH.
+- **macOS**: `brew install tesseract`
+- **Linux**: `sudo apt-get install tesseract-ocr`
+
+### Web Scraping (Module 2 – Task 5)
+
+Use the scraper to collect product images and generate a training metadata file for Module 3.
+
+1. Install/update Python dependencies:
+   - `pip install -r requirements.txt`
+2. Run the scraping pipeline:
+   - `python scrape_product_images.py --max-products 200 --images-per-product 20`
+
+This command will:
+- read products from `data/cleaned_products.csv`,
+- optionally use existing `StockCode` values from `data/CNN_Model_Train_Data.csv` as the target list,
+- download images into `data/product_images/<StockCode>/`,
+- rewrite `data/CNN_Model_Train_Data.csv` with:
+  - `StockCode`,
+  - `Description`,
+  - `Label`,
+  - `ImagePath`,
+  - `ImageURL`,
+  - `Source`.
+
+Tip: Increase `--max-products` and/or `--images-per-product` if you need more data for robust CNN training.
+
+### Module 3 (CNN Training + Endpoint 3)
+
+1. Train CNN model from scraped images:
+   - `python train_cnn_model.py --epochs 12 --batch-size 16 --min-images-per-class 5`
+2. This creates:
+   - `models/cnn_product_classifier.keras`
+   - `models/cnn_label_map.json`
+   - `models/cnn_class_metadata.json`
+3. Restart Flask backend.
+4. Use Product Image page (`/product-image`) to upload a product image.
+
+Endpoint 3 (`/image-product-search`) now:
+- predicts `detected_class` using the trained CNN,
+- queries Pinecone for related products,
+- returns `products`, `response`, `detected_class`, and `confidence`.
+
+## End-to-End Run Order
+
+Use this exact order for local setup and demo:
+
+1. Install dependencies:
+   - Backend: `pip install -r requirements.txt`
+   - Frontend: `cd frontend && npm install`
+2. Prepare/clean product data:
+   - `python notebook/01_data_cleaning.py`
+3. Upload vectors to Pinecone:
+   - `python pinecone_integration.py`
+4. Scrape product images for CNN:
+   - `python scrape_product_images.py --seed-csv data/does_not_exist.csv --max-products 200 --images-per-product 20 --request-delay 0.2`
+5. Train CNN model:
+   - `python train_cnn_model.py --epochs 12 --batch-size 16 --min-images-per-class 5`
+6. Start backend:
+   - `python app.py`
+   - Wait for warmup logs to finish before first Product Search request.
+7. Start frontend (new terminal):
+   - `cd frontend`
+   - `npm run dev`
+8. Open app:
+   - `http://localhost:5173`
+
+## Demo Checklist
+
+- Text Query page:
+  - submit natural language query,
+  - show response and product table.
+- Image Query page:
+  - upload handwritten/printed text image,
+  - show extracted text + response + product table.
+- Product Search page:
+  - upload product image,
+  - show detected class and confidence,
+  - show related products table.
+
+If related lookup is unavailable, UI still shows classification result and a warning message.
