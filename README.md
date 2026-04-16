@@ -70,46 +70,6 @@ This project is divided into four main modules, each focusing on a distinct aspe
 
 - *Features*: Users can upload product images, and view the identified product description and related products in natural language and tabular format.
 
-## Instructions for Presentation
-
-### 1. Incremental Report Writing
-
-Each module completion should be accompanied by a concise, to-the-point report that documents the process, decisions, and outcomes. These reports will be incremental, building upon each other as the bootcamp progresses.
-
-#### Report Format Suggestion:
-
-- *Title Page*: Include the module number and title, the names of the team members, and the submission date.
-- *Introduction*: Briefly describe the objectives of the module and its importance to the overall project.
-- *High-Level Flow*:
-  - *Description*: Outline the main tasks and functionalities developed in the module.
-  - *Diagrams*: Include flowcharts or diagrams that visually represent the architecture and data flow.
-  - *Key Decisions*: Summarize crucial decisions made during the module, such as choice of technology, design patterns, and configurations.
-- *Challenges and Solutions*:
-  - Briefly discuss any challenges faced during the module and how they were addressed.
-- *Conclusion*: Sum up the outcomes of the module and its readiness for integration with other modules.
-- *References*: Cite any tools, libraries, or external resources that were used.
-
-### 2. Video Documentation
-
-Participants are required to create two sets of videos for each module, detailing both the functionality and the technical implementation. This will not only aid in a better understanding of the project but also serve as a reference for future projects.
-
-#### Video Requirements:
-
-- *Functional Demonstration Video*:
-  - *Content*: Demonstrate the functionality of each endpoint and page developed in the module.
-  - *Focus*: Show how the system responds to various inputs and scenarios. Explain the user interaction with the system.
-  - *Duration*: Keep the video concise, preferably under 5 minutes.
-- *Code Explanation Video*:
-  - *Content*: Provide a high-level overview of the codebase for the module.
-  - *Focus*: Explain the structure of the code, major classes, and functions. Highlight any significant patterns or algorithms used.
-  - *Duration*: Limit the explanation to under 10 minutes.
-
-### Submission Guidelines:
-
-- *Timing*: Submit the videos along with the incremental report at the end of each module.
-- *Format*: Ensure videos are in a common format (e.g., MP4) and quality is sufficient for clear viewing.
-- *Hosting*: Upload videos to a platform accessible to all participants and reviewers (e.g., Google Drive, YouTube in unlisted mode). Or you can use loom, fluvid, vmaker etc alternatively.
-
 ## Instructions for Coding
 
 ### General Guidelines
